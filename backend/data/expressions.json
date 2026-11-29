@@ -21,6 +21,55 @@
             "situational",
             "interpersonal"
         ]
+    },
+
+     "good for you": {
+        "type": "expression",
+        "origin": "English",
+        "interpretations": [
+            {
+                "id": "approval",
+                "meaning": "An expression of praise.",
+                "example": "You won the lottery? Good for you!",
+                "supporting_delivery": ["sincere", "affectionate"]
+            },
+            {
+                "id": "dismissiveness",
+                "meaning": "A sarcastic response.",
+                "example": "You finally woke up before 10 AM? Good for you.",
+                "supporting_delivery": ["mocking", "sarcastic", "condescending"]
+            }
+        ],
+        "context_dimensions": [
+            "delivery",
+            "situational",
+            "interpersonal"
+        ]
+    },
+
+    "we should get coffee sometime": {
+        "type": "social expression",
+        "origin": "English",
+        "interpretations": [
+            {
+                "id": "invitation",
+                "meaning": "An expression of interest in meeting again.",
+                "example": "I haven't seen you in forever! Let's get coffee sometime soon. How about Monday?",
+                "supporting_delivery": ["sincere", "affectionate"]
+            },
+            {
+                "id": "manners",
+                "meaning": "A sarcastic response.",
+                "example": "It was nice seeing you. Let's get coffee sometime.",
+                "supporting_delivery": []
+            }
+        ],
+        "context_dimensions": [
+            "delivery",
+            "situational",
+            "interpersonal"
+        ]
     }
 }
+
 
