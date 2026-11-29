@@ -1,6 +1,7 @@
 from backend.dictionary import recognize_expression, get_expression
 from backend.preprocessing import mask_expression, identify_speaker, extract_speaker_delivery, extract_timing_context, extract_social_context, extract_user_comprehension
 from backend.nli import classify_evidence
+from backend.interpretation import evaluate_interpretations
 
 def reconcile_evidence(generic_label, specific_label):
     if specific_label is None:
@@ -96,11 +97,16 @@ def analyze_text(text):
                 masked_text, speaker, characteristic
             )
 
+    interpretation_results = evaluate_interpretations(
+        linguistic_details["interpretations"], delivery_evidence
+    )
+
     return {
         "recognized": True, "text": text, "expression": expression,
         "details": linguistic_details, "masked_text": masked_text,
         "speaker": speaker, "delivery evidence": delivery_evidence,
         "explicit delivery": extracted_delivery, 
         "timing context": extracted_timing, "relational context": extracted_social,
-        "user comprehension": extracted_comprehension
+        "user comprehension": extracted_comprehension, 
+        "interpretation results": interpretation_results
     }

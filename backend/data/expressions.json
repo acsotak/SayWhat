@@ -6,12 +6,14 @@
             {
                 "id": "sympathy",
                 "meaning": "An expression of sympathy or affection.",
-                "example": "You lost your job? Bless your heart."
+                "example": "You lost your job? Bless your heart.",
+                "supporting_delivery": ["sincere", "affectionate"]
             },
             {
                 "id": "condescension",
                 "meaning": "An expression of condescension or patronizing criticism",
-                "example": "You tried fixing the printer without unplugging it? Bless your heart."
+                "example": "You tried fixing the printer without unplugging it? Bless your heart.",
+                "supporting_delivery": ["mocking", "sarcastic", "condescending"]
             }
         ],
         "context_dimensions": [
