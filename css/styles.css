@@ -20,6 +20,20 @@ p {
     font-weight: 400;
 }
 
+#inputHeading .recognized-expression {
+    background-color: transparent;
+    display: inline-block;
+}
+
+#inputHeading .surrounding-text {
+    opacity: 1;
+    transition: opacity 0.8s ease;
+}
+
+#inputHeading.expression-isolated .surrounding-text {
+    opacity: 0;
+}
+
 #headerBanner {
     width: 100%;
     background-color: #FAFBFB;
@@ -397,3 +411,4 @@ body.loading-finish #thinkingDots span {
 .label-pop {
     animation: labelReveal 2s ease-in forwards;
 }
+
