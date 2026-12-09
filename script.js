@@ -3,6 +3,8 @@ const promptStart = document.getElementById("promptStart");
 const saveButton = document.getElementById("saveButton");
 const inputHeading = document.getElementById("inputHeading");
 const exitButton = document.getElementById("exitButton");
+let currentExpression = null;
+let currentExplanation = null;
 
 textForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -57,6 +59,9 @@ textForm.addEventListener("submit", async function(event) {
                 .map(interpretation => interpretation.meaning)
                 .join("\n\n");
      
+        currentExpression = data.expression;
+        currentExplanation = document.getElementById("resultDefinition").textContent;
+
         const toneTags = document.getElementById("toneTags");
 
         toneTags.replaceChildren();
@@ -80,6 +85,8 @@ textForm.addEventListener("submit", async function(event) {
     else {
         document.body.classList.add("unrecognized");
         saveButton.textContent = "+ Suggest this phrase";
+        currentExpression = null;
+        currentExplanation = null;
     }
 
     inputHeading.classList.remove(
@@ -161,6 +168,16 @@ textForm.addEventListener("submit", async function(event) {
         }, 800);
         
     }, 3000);
+});
+
+saveButton.addEventListener("click", function () {
+    if (currentExpression === null) {
+        return;
+    }
+
+    savePhrase(currentExpression, currentExplanation);
+
+    saveButton.textContent = "♥ Phrase saved";
 });
 
 exitButton.addEventListener("click", function() {
