@@ -1,0 +1,61 @@
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #FAFBFB;
+    color: #263f43;
+    margin: 0;
+    min-height: 100vh;
+}
+
+#savedHeader {
+    width: 80%;
+    margin: 40px auto;
+}
+
+#savedContent {
+    width: 80%;
+    margin: 0 auto;
+}
+
+#savedHeader h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+#savedHeader p {
+    font-size: 16px;
+    color: #668F91;
+}
+
+#savedHeader a {
+    color: #263f43;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+#savedHeader a:hover {
+    color: #668F91;
+}
+
+#savedPhrasesList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.savedPhraseCard {
+    background-color: #F4F1E9;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.savedPhraseCard h2 {
+    font-size: 24px;
+    margin: 0 0 10px;
+}
+
+.savedPhraseCard p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    white-space: pre-line;
+}

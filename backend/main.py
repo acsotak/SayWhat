@@ -23,6 +23,23 @@ def root():
 def javascript():
     return FileResponse(BASE_DIR / "script.js", media_type="application/javascript")
 
+@app.get("/storage.js")
+def storage_javascript():
+    return FileResponse(
+        BASE_DIR / "storage.js",
+        media_type="application/javascript"
+    )
+
+@app.get("/saved")
+def saved_page():
+    return FileResponse(BASE_DIR / "saved.html")
+
+@app.get("/saved.js")
+def saved_javascript():
+    return FileResponse(
+        BASE_DIR / "saved.js", media_type="application/javascript"
+    )
+
 @app.post("/analyze")
 def analyze(request: AnalyzeRequest):
     return analyze_text(request.text)
