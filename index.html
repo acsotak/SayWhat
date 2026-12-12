@@ -23,6 +23,12 @@
                 <span class="navLabel">Saved Phrases</span>
             </a>
         </div>
+        <div class="navItem">
+            <a href="/suggested">
+                <span class="navIcon">+</span>
+                <span class="navLabel">Suggested Phrases</span>
+            </a>
+        </div>
     </nav>
     <header>
         <div id="headerBanner">
@@ -75,6 +81,14 @@
                         <p id="exampleText"></p>
                     </div>
                 </div>
+            </div>
+            <div id="feedbackSection">
+                <p id="feedbackQuestion">Was this helpful?</p>
+                <div id="feedbackOptions">
+                    <button type="button" id="feedbackYes">Yes</button>
+                    <button type="button" id="feedbackNo">No</button>
+                </div>
+                <p id="feedbackResult" hidden></p>
             </div>
             <div id="unknownResults">
                 <h3>Hm... Looks like we don't recognize this one <i>yet</i>.</h3>

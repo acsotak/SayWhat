@@ -34,10 +34,20 @@ def storage_javascript():
 def saved_page():
     return FileResponse(BASE_DIR / "saved.html")
 
+@app.get("/suggested")
+def suggested_page():
+    return FileResponse(BASE_DIR / "suggested.html")
+
 @app.get("/saved.js")
 def saved_javascript():
     return FileResponse(
         BASE_DIR / "saved.js", media_type="application/javascript"
+    )
+
+@app.get("/suggested.js")
+def suggested_javascript():
+    return FileResponse(
+        BASE_DIR / "suggested.js", media_type="application/javascript"
     )
 
 @app.post("/analyze")

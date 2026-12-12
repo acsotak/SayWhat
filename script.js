@@ -3,8 +3,21 @@ const promptStart = document.getElementById("promptStart");
 const saveButton = document.getElementById("saveButton");
 const inputHeading = document.getElementById("inputHeading");
 const exitButton = document.getElementById("exitButton");
+
 let currentExpression = null;
 let currentExplanation = null;
+
+const feedbackQuestion = document.getElementById("feedbackQuestion");
+const feedbackOptions = document.getElementById("feedbackOptions");
+const feedbackYes = document.getElementById("feedbackYes");
+const feedbackNo = document.getElementById("feedbackNo");
+const feedbackResult = document.getElementById("feedbackResult");
+
+let feedbackRound = 0;
+let barrierScores = {
+    delivery: 0,
+    contextual: 0
+};
 
 textForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -39,6 +52,7 @@ textForm.addEventListener("submit", async function(event) {
         return;
     }
 
+    resetFeedback();
     const recognized = data.recognized;
     if (recognized) {
         document.body.classList.remove("unrecognized");
@@ -171,6 +185,13 @@ textForm.addEventListener("submit", async function(event) {
 });
 
 saveButton.addEventListener("click", function () {
+    if (document.body.classList.contains("unrecognized")) {
+        suggestPhrase(inputHeading.textContent.trim());
+
+        saveButton.textContent = "✓ Phrase suggested";
+        return;
+    }
+
     if (currentExpression === null) {
         return;
     }
@@ -179,6 +200,89 @@ saveButton.addEventListener("click", function () {
 
     saveButton.textContent = "♥ Phrase saved";
 });
+
+function handleFeedback(answer) {
+    if (feedbackRound === 0) {
+        if (answer === "yes") {
+            feedbackQuestion.textContent = "Thanks for your feedback!";
+            feedbackOptions.style.display = "none";
+            return;
+        }
+
+        feedbackQuestion.textContent =
+            "Let's figure out why. Was the speaker speaking clearly?";
+
+        feedbackRound = 1;
+    }
+
+    else if (feedbackRound === 1) {
+        if (answer === "no") {
+            barrierScores.delivery += 1;
+        }
+
+        feedbackQuestion.textContent =
+            "Did the expression seem appropriate for the situation?";
+
+        feedbackRound = 2;
+    }
+
+    else if (feedbackRound === 2) {
+        if (answer === "no") {
+            barrierScores.contextual += 1;
+        }
+
+        displayBarriers();
+    }
+}
+
+feedbackYes.addEventListener("click", function() {
+    handleFeedback("yes");
+});
+
+feedbackNo.addEventListener("click", function() {
+    handleFeedback("no");
+});
+
+function displayBarriers() {
+    const findings = [];
+
+    if (barrierScores.delivery > 0) {
+        findings.push(
+            "Delivery barrier: The speaker's delivery may have contributed to the confusion."
+        );
+    }
+
+    if (barrierScores.contextual > 0) {
+        findings.push(
+            "Contextual barrier: The expression may have seemed inconsistent with the situation."
+        );
+    }
+
+    if (findings.length === 0) {
+        findings.push(
+            "So... bad news. We investigated why you're confused, and now we're also confused. We might need a little more context to crack this one."
+        );
+    }
+
+    feedbackQuestion.textContent = "Here's what we found:";
+    feedbackOptions.style.display = "none";
+
+    feedbackResult.textContent = findings.join("\n\n");
+    feedbackResult.hidden = false;
+}
+
+function resetFeedback() {
+    feedbackRound = 0;
+
+    barrierScores.delivery = 0;
+    barrierScores.contextual = 0;
+
+    feedbackQuestion.textContent = "Was this helpful?";
+    feedbackOptions.style.display = "flex";
+
+    feedbackResult.textContent = "";
+    feedbackResult.hidden = true;
+}
 
 exitButton.addEventListener("click", function() {
         document.body.classList.remove("response-active");
@@ -194,3 +298,7 @@ exitButton.addEventListener("click", function() {
 
         promptStart.value = "";
     });
+
+document.getElementById("newButton").addEventListener("click", function() {
+    exitButton.click();
+});

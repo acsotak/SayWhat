@@ -1,0 +1,43 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Suggested Phrases | SayWhat?</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="/css/saved.css">
+        <link rel="stylesheet" href="/css/nav.css">
+    </head>
+    <body>
+        <nav id="mainNav">
+            <div class="navItem">
+                <a href="/">
+                    <span class="navIcon">⌂</span>
+                    <span class="navLabel">Home</span>
+                </a>
+            </div>
+            <div class="navItem">
+                <a href="/saved">
+                    <span class="navIcon">♡</span>
+                    <span class="navLabel">Saved Phrases</span>
+                </a>
+            </div>
+            <div class="navItem">
+                <a href="/suggested">
+                    <span class="navIcon">+</span>
+                    <span class="navLabel">Suggested Phrases</span>
+                </a>
+            </div>
+        </nav>
+        <header id="savedHeader">
+            <h1>Suggested Phrases</h1>
+            <p>Revisit expressions you've suggested.</p>
+        </header>
+         <main id="savedContent">
+            <div id="suggestedPhrasesList"></div>
+        </main>
+        <script src="/storage.js"></script>
+        <script src="/suggested.js"></script>
+    </body>
+</html>
