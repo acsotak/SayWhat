@@ -412,3 +412,44 @@ body.loading-finish #thinkingDots span {
     animation: labelReveal 2s ease-in forwards;
 }
 
+#feedbackSection {
+    display: none;
+    text-align: center;
+    margin: 25px 0;
+    color: #263f43;
+}
+
+body.results-active:not(.unrecognized) #feedbackSection {
+    display: block;
+}
+
+#feedbackQuestion {
+    font-weight: 600;
+}
+
+#feedbackOptions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#feedbackOptions button {
+    font-family: inherit;
+    background: transparent;
+    color: #263f43;
+    border: 1px solid #263f43;
+    border-radius: 25px;
+    padding: 8px 25px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#feedbackOptions button:hover {
+    background: #263f43;
+    color: white;
+}
+
+#feedbackResult {
+    line-height: 1.6;
+    white-space: pre-line;
+}

@@ -32,3 +32,36 @@ function savePhrase(expression, explanation) {
 
     return true;
 }
+
+function getSuggestedPhrases() {
+    const storedPhrases = localStorage.getItem("suggestedPhrases");
+
+    if (storedPhrases === null) {
+        return [];
+    }
+
+    return JSON.parse(storedPhrases);
+}
+
+function suggestPhrase(expression) {
+    const suggestedPhrases = getSuggestedPhrases();
+
+    const alreadySuggested = suggestedPhrases.some(
+        phrase => phrase.expression === expression
+    );
+
+    if (alreadySuggested) {
+        return false;
+    }
+
+    suggestedPhrases.push({
+        expression: expression
+    });
+
+    localStorage.setItem(
+        "suggestedPhrases",
+        JSON.stringify(suggestedPhrases)
+    );
+
+    return true;
+}

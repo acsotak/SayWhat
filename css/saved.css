@@ -36,7 +36,8 @@ body {
     color: #668F91;
 }
 
-#savedPhrasesList {
+#savedPhrasesList,
+#suggestedPhrasesList {
     display: flex;
     flex-direction: column;
     gap: 20px;
